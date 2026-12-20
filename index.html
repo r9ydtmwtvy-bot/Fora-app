@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FORMA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>FORMA — Personal Performance</title>
+<style>
+:root{--bg:#090a0a;--panel:#111313;--panel2:#171a19;--line:#292e2c;--muted:#8e9691;--text:#f1f3ef;--accent:#c6d7c8;--green:#8cae91;--gold:#d4b77a;--red:#c77e76}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit}button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{cursor:pointer;color:inherit}
+.app{max-width:1180px;margin:auto;min-height:100vh;padding-bottom:100px}
+header{padding:28px 28px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(9,10,10,.94);backdrop-filter:blur(18px);z-index:5}
+.brand{font-family:Georgia,serif;font-size:34px;letter-spacing:-.06em}.brand small{font:11px -apple-system,sans-serif;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;display:block;margin-top:2px}
+.header-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);border-radius:50%;font-size:18px}
+main{padding:28px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+h1,h2,h3,p{margin-top:0}h1{font:42px/1.05 Georgia,serif;letter-spacing:-.055em;margin:9px 0 10px}h2{font:30px Georgia,serif;letter-spacing:-.045em;margin:0 0 18px}h3{font-size:16px;font-weight:550;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px;line-height:1.5}
+.grid{display:grid;gap:14px}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:18px}
+.panel{background:linear-gradient(145deg,#151918,#101212);border:1px solid var(--line);border-radius:20px;padding:20px}
+.hero-copy{min-height:210px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 90% 15%,#27362b 0,transparent 43%),linear-gradient(145deg,#171c19,#101212)}
+.date{color:var(--muted);font-size:13px}.quote{font:italic 20px Georgia,serif;color:#dce5dc;max-width:430px;line-height:1.35}
+.rings-panel{display:flex;align-items:center;justify-content:center;gap:15px;min-height:210px}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0 72%,#303a33 72% 100%);position:relative}
+.ring:before{content:"";position:absolute;inset:8px;background:#111513;border-radius:50%}.ring-content{position:relative;text-align:center}.ring strong{font:29px Georgia,serif;display:block}.ring span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.ring-side{display:grid;gap:13px}.mini-stat strong{display:block;font:23px Georgia,serif}.mini-stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px}.linkbtn{background:none;border:0;color:var(--accent);font-size:13px}
+.stats{grid-template-columns:repeat(4,1fr)}.stat{padding:17px}.stat strong{font:28px Georgia,serif;display:block;margin:10px 0 3px}.stat span{font-size:12px;color:var(--muted)}
+.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{font-size:11px;color:var(--accent);border:1px solid #39473c;padding:6px 10px;border-radius:30px}
+.progress{height:5px;background:#303633;border-radius:9px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:var(--green);border-radius:9px}
+.exercise{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise-art{width:65px;height:65px;border-radius:13px;background:linear-gradient(145deg,#242d28,#111);display:grid;place-items:center;font-size:25px;color:#d2ddd1}.exercise small{color:var(--muted);display:block;margin-top:5px}.exercise button{border:1px solid var(--line);background:#1a201c;border-radius:30px;padding:8px 12px;font-size:12px}
+.meal{display:flex;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.meal-icon{width:58px;height:58px;border-radius:12px;background:#242a24;display:grid;place-items:center;font-size:26px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(12,14,13,.96);backdrop-filter:blur(20px);border-top:1px solid var(--line);z-index:10;padding:10px max(12px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.nav-inner{display:flex;gap:7px;max-width:760px;width:100%;justify-content:space-around}.nav button{border:0;background:transparent;color:#858d87;padding:9px 14px;border-radius:16px;min-width:64px;font-size:11px}.nav button b{display:block;font-size:20px;font-weight:400;margin-bottom:4px}.nav button.active{background:#252c27;color:#edf3ed}
+.page{display:none}.page.active{display:block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}.tab{border:1px solid var(--line);background:transparent;border-radius:30px;padding:9px 15px;color:var(--muted);font-size:13px}.tab.active{background:#e8eee8;color:#101411;border-color:#e8eee8}
+.action{border:1px solid #526455;background:#d0dfd1;color:#101510;padding:11px 16px;border-radius:30px;font-size:13px}.secondary{border:1px solid var(--line);background:#191e1b;padding:10px 14px;border-radius:30px;font-size:13px}
+input,select,textarea{width:100%;background:#0c0f0d;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none}label{font-size:12px;color:var(--muted);display:block;margin:12px 0 6px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.listitem{padding:15px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+.muscles{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bodymap{height:240px;border-radius:15px;background:radial-gradient(ellipse at center,#26352b,#111513 70%);display:grid;place-items:center;font-size:64px}.muscle-list{display:grid;gap:10px}.muscle-line{display:flex;justify-content:space-between;font-size:13px;color:#cbd2cc}
+.chart{height:130px;display:flex;align-items:end;gap:10px;padding:10px 4px 0}.bar{flex:1;background:linear-gradient(#9db79e,#506a54);border-radius:7px 7px 2px 2px;min-height:8px;position:relative}.bar span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted)}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#68716a;font-size:11px;padding:20px}
+@media(max-width:700px){header{padding:20px 17px}main{padding:20px 16px}.hero{grid-template-columns:1fr}.rings-panel{min-height:150px}.stats{grid-template-columns:1fr 1fr}.two,.three{grid-template-columns:1fr}h1{font-size:36px}.nav button{padding:8px 9px;min-width:52px}.muscles{grid-template-columns:1fr 1fr}.bodymap{height:180px}}
+
+.exercise-card{min-height:190px}.exercise-card .exercise-art{width:54px;height:54px;margin-bottom:14px;font-size:30px}
+.meal-photo{height:105px;border-radius:13px;background:radial-gradient(circle at 30% 25%,#465b46,#202b23 65%,#151a17);display:grid;place-items:center;font-size:48px;margin-bottom:15px}
+.bodymap{min-width:0}.bodymap svg{max-width:160px}.muscle-list .progress{margin:0 0 7px}
+@media(min-width:701px){.app{padding-bottom:92px}.nav-inner{gap:30px}.nav button{font-size:12px;min-width:85px}}
+
+
+/* FORMA 3 — interaction and iPad refinements */
+:root{color-scheme:dark}
+button{transition:transform .16s ease,background .16s ease,border-color .16s ease,opacity .16s ease}
+button:active{transform:scale(.97)}
+.panel{box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.nav{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.nav button{min-height:58px}
+input:focus,select:focus,textarea:focus{border-color:#8cae91;box-shadow:0 0 0 3px rgba(140,174,145,.12)}
+.install-banner{display:none;margin:14px 28px 0;padding:13px 15px;border:1px solid #39473c;background:#151d17;border-radius:15px;align-items:center;gap:12px}
+.install-banner.show{display:flex}.install-banner p{margin:0;flex:1;font-size:12px;color:#c3ccc4;line-height:1.4}
+.install-banner button{white-space:nowrap}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal-card{width:min(100%,520px);max-height:85vh;overflow:auto;background:#151a17;border:1px solid #354039;border-radius:22px;padding:22px;box-shadow:0 20px 80px #000}
+.modal-card h2{margin-bottom:8px}.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e1e9e1;color:#111811;padding:11px 16px;border-radius:30px;font-size:13px;z-index:60;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.meal{gap:14px}.meal-icon{flex:0 0 58px}
+@media(min-width:701px){.install-banner{margin-left:28px;margin-right:28px}.modal-backdrop{align-items:center}}
+@media(max-width:700px){.install-banner{margin:12px 16px 0}.nav-inner{gap:2px}.nav button{min-width:0;flex:1;padding-left:4px;padding-right:4px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">forma<small>PERSONAL PERFORMANCE</small></div><div class="header-right"><span id="today"></span><button class="iconbtn" onclick="showPage('profile')" aria-label="Profile">◉</button></div></header>
+<div class="install-banner" id="installBanner"><span>＋</span><p><b>Add FORMA to your Home Screen</b><br>Use Safari’s Share menu, then choose “Add to Home Screen”.</p><button class="secondary" onclick="dismissInstall()">Got it</button></div>
+<main>
+<section class="page active" id="home">
+<div class="hero">
+ <div class="panel hero-copy"><div><div class="date" id="longdate"></div><h1>Build your<br>better every day.</h1></div><div class="quote">“Small steps, repeated consistently, create lasting progress.”</div></div>
+ <div class="panel rings-panel"><div class="ring"><div class="ring-content"><strong id="ringpct">72%</strong><span>Daily focus</span></div></div><div class="ring-side"><div class="mini-stat"><strong id="doneCount">2/3</strong><span>Habits complete</span></div><div class="mini-stat"><strong id="workoutCount">0</strong><span>Workouts logged</span></div></div></div>
+</div>
+<div class="grid stats">
+ <div class="panel stat"><div class="eyebrow">Movement</div><strong>—</strong><span>Log activity</span></div>
+ <div class="panel stat"><div class="eyebrow">Sleep</div><strong>—</strong><span>Log your rest</span></div>
+ <div class="panel stat"><div class="eyebrow">Hydration</div><strong id="waterHome">0</strong><span>Glasses today</span></div>
+ <div class="panel stat"><div class="eyebrow">Training</div><strong id="sessionsHome">0</strong><span>Sessions logged</span></div>
+</div>
+<div class="section-head"><div><div class="eyebrow">Your day</div><h2 style="margin:5px 0 0">Daily intentions</h2></div><button class="linkbtn" onclick="showPage('goals')">View all ↗</button></div>
+<div class="panel" id="homeHabits"></div>
+<div class="grid two" style="margin-top:15px">
+ <div class="panel"><div class="row"><div><div class="eyebrow">Training</div><h3 style="margin-top:7px">Next session</h3></div><span class="pill">Your plan</span></div><p class="sub">Build a balanced routine with strength, mobility and recovery days.</p><button class="secondary" onclick="showPage('training')">Explore training →</button></div>
+ <div class="panel"><div class="row"><div><div class="eyebrow">Nutrition</div><h3 style="margin-top:7px">Fuel your day</h3></div><span style="font-size:23px">◌</span></div><p class="sub">Keep a simple meal and hydration journal.</p><button class="secondary" onclick="showPage('nutrition')">Open food journal →</button></div>
+</div>
+</section>
+<section class="page" id="training">
+<div class="eyebrow">Move with purpose</div><h1>Training</h1><p class="sub">Explore movements, build routines and record your sessions.</p>
+<div class="tabs"><button class="tab active" onclick="trainingTab('library',this)">Exercises</button><button class="tab" onclick="trainingTab('routines',this)">My routines</button><button class="tab" onclick="trainingTab('history',this)">History</button></div>
+<div id="training-library">
+ <div class="tabs" id="exerciseFilters"><button class="tab active" onclick="filterExercises('All',this)">All</button><button class="tab" onclick="filterExercises('Lower body',this)">Lower body</button><button class="tab" onclick="filterExercises('Upper body',this)">Upper body</button><button class="tab" onclick="filterExercises('Core',this)">Core</button><button class="tab" onclick="filterExercises('Mobility',this)">Mobility</button></div>
+ <div class="grid two" id="exerciseGrid">
+  <div class="panel exercise-card" data-category="Lower body"><div class="exercise-art">◒</div><div class="eyebrow">Lower body · bodyweight</div><h3>Bodyweight squat</h3><p class="sub">Quads, glutes and hips · 3 sets of 8–12</p><button class="secondary" onclick="exerciseInfo('Bodyweight squat','Stand with feet about shoulder-width apart. Sit your hips back and bend your knees within a comfortable range, then stand tall.')">How to perform</button></div>
+  <div class="panel exercise-card" data-category="Upper body"><div class="exercise-art">↗</div><div class="eyebrow">Upper body · bodyweight</div><h3>Incline push-up</h3><p class="sub">Chest, shoulders and triceps · 3 sets of 6–10</p><button class="secondary" onclick="exerciseInfo('Incline push-up','Place your hands on a stable raised surface. Keep your body in a straight line, bend your elbows to lower your chest, then press away.')">How to perform</button></div>
+  <div class="panel exercise-card" data-category="Upper body"><div class="exercise-art">↙</div><div class="eyebrow">Upper body · equipment optional</div><h3>Resistance-band row</h3><p class="sub">Upper back and arms · 3 sets of 8–12</p><button class="secondary" onclick="exerciseInfo('Resistance-band row','Anchor a suitable resistance band securely. Pull your elbows back while keeping your shoulders relaxed, then return slowly.')">How to perform</button></div>
+  <div class="panel exercise-card" data-category="Core"><div class="exercise-art">◇</div><div class="eyebrow">Core · bodyweight</div><h3>Dead bug</h3><p class="sub">Core stability · 2 sets of 6 each side</p><button class="secondary" onclick="exerciseInfo('Dead bug','Lie on your back with arms raised and knees bent. Slowly extend the opposite arm and leg while keeping your trunk steady, then switch sides.')">How to perform</button></div>
+  <div class="panel exercise-card" data-category="Mobility"><div class="exercise-art">⌁</div><div class="eyebrow">Mobility · warm-up</div><h3>Dynamic leg swings</h3><p class="sub">Hip mobility · 8 gentle reps each side</p><button class="secondary" onclick="exerciseInfo('Dynamic leg swings','Hold a stable support and gently swing one leg forward and back through a comfortable range. Keep the movement controlled.')">How to perform</button></div>
+  <div class="panel exercise-card" data-category="Mobility"><div class="exercise-art">⤾</div><div class="eyebrow">Mobility · warm-up</div><h3>Shoulder circles</h3><p class="sub">Shoulder mobility · 10 each direction</p><button class="secondary" onclick="exerciseInfo('Shoulder circles','Make slow, controlled circles with your shoulders, moving forward and then backward without forcing the range.')">How to perform</button></div>
+ </div>
+ <div class="section-head"><h2>Log a session</h2></div>
+ <div class="panel"><label>Session name</label><input id="sessionName" placeholder="e.g. Full body training"><div class="formrow"><div><label>Duration (minutes)</label><input id="sessionDuration" type="number" min="1" placeholder="30"></div><div><label>Session type</label><select id="sessionType"><option>Strength</option><option>Football</option><option>Mobility</option><option>Cardio</option><option>Recovery</option></select></div></div><label>Notes (optional)</label><textarea id="sessionNotes" rows="2" placeholder="How did it feel?"></textarea><button class="action" style="margin-top:14px" onclick="addSession()">Save session</button></div>
+</div>
+<div id="training-routines" style="display:none"><div class="panel"><div class="row"><h3>My routines</h3><button class="action" onclick="addRoutine()">＋ New routine</button></div><div id="routineList" class="empty">No routines yet. Create your first routine.</div></div></div>
+<div id="training-history" style="display:none"><div class="panel"><h3>Recent sessions</h3><div id="sessionList" class="empty">No sessions logged yet.</div></div></div>
+</section>
+<section class="page" id="nutrition">
+<div class="eyebrow">Eat well, feel well</div><h1>Nutrition</h1><p class="sub">A flexible food journal focused on balanced meals and consistency.</p>
+<div class="grid three" style="margin:20px 0"><div class="panel stat"><div class="eyebrow">Water</div><strong id="waterCount">0</strong><span>Glasses logged</span><div class="row" style="margin-top:12px"><button class="secondary" onclick="removeWater()" aria-label="Remove glass">−</button><button class="secondary" onclick="addWater()">＋ Add glass</button></div></div><div class="panel stat"><div class="eyebrow">Meals</div><strong id="mealCount">0</strong><span>Entries today</span></div><div class="panel stat"><div class="eyebrow">Focus</div><strong>Balance</strong><span>Variety over perfection</span></div></div>
+<div class="panel"><div class="row"><h2 style="margin:0">Food journal</h2><button class="action" onclick="addMeal()">＋ Add meal</button></div><div id="mealList" class="empty">Your meal entries will appear here.</div></div>
+<div class="section-head"><h2>Simple meal ideas</h2></div><div class="grid three"><div class="panel meal-idea"><div class="meal-photo">🥣</div><div class="eyebrow">Breakfast</div><h3>Oats & fruit bowl</h3><p class="sub">Oats, milk or yogurt, banana and seasonal fruit.</p></div><div class="panel meal-idea"><div class="meal-photo">🥗</div><div class="eyebrow">Lunch</div><h3>Colorful grain bowl</h3><p class="sub">Rice or another grain, vegetables, beans or egg.</p></div><div class="panel meal-idea"><div class="meal-photo">🍲</div><div class="eyebrow">Dinner</div><h3>Comforting lentil stew</h3><p class="sub">Lentils, vegetables and injera or another staple.</p></div></div>
+</section>
+<section class="page" id="analytics">
+<div class="eyebrow">Understand your activity</div><h1>Muscle & progress</h1><p class="sub">A simple overview of your training consistency. This is not a medical or recovery assessment.</p>
+<div class="panel"><div class="row"><h2 style="margin:0">Muscle groups</h2><span class="pill">Training guide</span></div><div class="muscles" style="margin-top:18px"><div class="bodymap" style="position:relative;padding:12px"><div style="text-align:center;width:100%"><div class="eyebrow" style="margin-bottom:8px">Front view</div><svg viewBox="0 0 180 300" width="100%" height="205" role="img" aria-label="Illustrative front muscle group map"><g stroke="#aab8aa" stroke-width="2" fill="#35463a"><circle cx="90" cy="25" r="17"/><path d="M72 48 Q55 50 48 67 L35 119 Q32 130 43 132 L53 93 L58 145 L53 207 L48 277 Q47 289 60 289 L75 218 L90 165 L105 218 L120 289 Q133 289 132 277 L127 207 L122 145 L127 93 L137 132 Q148 130 145 119 L132 67 Q125 50 108 48Z"/><path d="M58 64 Q90 78 122 64 L117 113 Q90 128 63 113Z" fill="#76977a"/><path d="M63 116 Q90 127 117 116 L111 163 L69 163Z" fill="#8eae91"/><path d="M58 168 L85 169 L78 220 L59 220Z" fill="#627f67"/><path d="M95 169 L122 168 L121 220 L102 220Z" fill="#627f67"/></g></svg></div></div><div class="bodymap" style="padding:12px"><div style="text-align:center;width:100%"><div class="eyebrow" style="margin-bottom:8px">Back view</div><svg viewBox="0 0 180 300" width="100%" height="205" role="img" aria-label="Illustrative back muscle group map"><g stroke="#aab8aa" stroke-width="2" fill="#35463a"><circle cx="90" cy="25" r="17"/><path d="M72 48 Q55 50 48 67 L35 119 Q32 130 43 132 L53 93 L58 145 L53 207 L48 277 Q47 289 60 289 L75 218 L90 165 L105 218 L120 289 Q133 289 132 277 L127 207 L122 145 L127 93 L137 132 Q148 130 145 119 L132 67 Q125 50 108 48Z"/><path d="M61 63 L90 82 L119 63 L111 125 L90 145 L69 125Z" fill="#76977a"/><path d="M69 126 L90 145 L111 126 L117 173 L63 173Z" fill="#8eae91"/><path d="M59 177 L85 178 L78 225 L59 220Z" fill="#627f67"/><path d="M95 178 L121 177 L121 220 L102 225Z" fill="#627f67"/></g></svg></div></div><div class="muscle-list"><div class="muscle-line"><span>Chest</span><span>Push</span></div><div class="progress"><i style="width:65%"></i></div><div class="muscle-line"><span>Back</span><span>Pull</span></div><div class="progress"><i style="width:55%"></i></div><div class="muscle-line"><span>Legs</span><span>Squat</span></div><div class="progress"><i style="width:75%"></i></div><div class="muscle-line"><span>Core</span><span>Stability</span></div><div class="progress"><i style="width:45%"></i></div><p class="sub" style="font-size:11px">Illustrative training categories. Log exercises to build your own history.</p></div></div></div>
+<div class="section-head"><h2>Training consistency</h2></div><div class="panel"><div class="eyebrow">Sessions logged by day</div><div class="chart" id="weeklyChart"><div class="bar" style="height:20%"><span>M</span></div><div class="bar" style="height:35%"><span>T</span></div><div class="bar" style="height:15%"><span>W</span></div><div class="bar" style="height:55%"><span>T</span></div><div class="bar" style="height:30%"><span>F</span></div><div class="bar" style="height:70%"><span>S</span></div><div class="bar" style="height:20%"><span>S</span></div></div></div>
+<div class="section-head"><h2>Recent activity</h2></div><div class="panel" id="analyticsSessions" class="empty">No activity recorded yet.</div>
+</section>
+<section class="page" id="goals">
+<div class="eyebrow">Consistency over perfection</div><h1>Goals & habits</h1><p class="sub">Choose realistic habits that support your school, sport and everyday life.</p>
+<div class="panel"><div class="row"><h2 style="margin:0">Daily habits</h2><button class="action" onclick="addHabit()">＋ Add habit</button></div><div id="habitList" style="margin-top:12px"></div></div>
+<div class="section-head"><h2>Personal goals</h2></div><div class="panel"><label>Write a goal</label><input id="goalInput" placeholder="e.g. Practice ball control regularly"><button class="action" style="margin-top:12px" onclick="addGoal()">Save goal</button><div id="goalList" style="margin-top:15px"></div></div>
+<div class="section-head"><h2>Journal</h2></div><div class="panel"><label>Today's reflection</label><textarea id="journalText" rows="4" placeholder="What went well today? What would you like to work on?"></textarea><button class="secondary" style="margin-top:10px" onclick="saveJournal()">Save reflection</button><div id="journalSaved" class="sub" style="margin-top:10px"></div></div>
+</section>
+<section class="page" id="profile">
+<div class="eyebrow">Your space</div><h1>Profile</h1><p class="sub">Your preferences and personal app data.</p>
+<div class="panel"><h2>Preferences</h2><label>Your display name</label><input id="displayName" placeholder="Your name"><button class="action" style="margin-top:12px" onclick="saveProfile()">Save profile</button></div>
+<div class="section-head"><h2>Data & privacy</h2></div><div class="panel"><p class="sub">Your entries are stored in this browser on this device. They are not automatically synced to other devices. Export a backup regularly, especially before clearing browser data.</p><div class="row" style="flex-wrap:wrap"><button class="action" onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)"></div><button class="secondary" style="margin-top:12px;color:#e1a49c" onclick="clearData()">Clear all app data</button></div>
+</section>
+</main>
+<footer>FORMA · A personal space for steady progress</footer>
+</div>
+<nav class="nav"><div class="nav-inner">
+<button class="active" data-page="home" onclick="showPage('home',this)"><b>⌂</b>Home</button>
+<button data-page="training" onclick="showPage('training',this)"><b>✳</b>Training</button>
+<button data-page="nutrition" onclick="showPage('nutrition',this)"><b>◒</b>Nutrition</button>
+<button data-page="analytics" onclick="showPage('analytics',this)"><b>◉</b>Analytics</button>
+<button data-page="goals" onclick="showPage('goals',this)"><b>◎</b>Goals</button>
+</div></nav>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()"><div class="modal-card"><div class="row"><div><div class="eyebrow" id="modalEyebrow">FORMA</div><h2 id="modalTitle">Details</h2></div><button class="iconbtn" onclick="closeModal()" aria-label="Close">×</button></div><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></div></div><div class="toast" id="toast"></div>
+<script>
+const KEY='forma_personal_app_v1';
+const defaults={habits:[{name:'Move your body',done:false},{name:'Drink water regularly',done:false},{name:'Read or learn something',done:false}],goals:[],sessions:[],meals:[],water:0,journal:'',profile:''};
+let data=load();
+function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return {...defaults}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));render()}catch(e){alert('Your browser could not save this change. Please export a backup and check available storage.')}}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='training')renderTraining();if(id==='nutrition')renderNutrition();if(id==='goals')renderGoals();if(id==='analytics')renderAnalytics();window.scrollTo({top:0,behavior:'auto'});}
+function trainingTab(which,btn){['library','routines','history'].forEach(x=>document.getElementById('training-'+x).style.display=x===which?'block':'none');document.querySelectorAll('#training .tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderTraining()}
+function addSession(){let name=document.getElementById('sessionName').value.trim();if(!name){alert('Add a session name first.');return}data.sessions.unshift({name,duration:document.getElementById('sessionDuration').value,type:document.getElementById('sessionType').value,notes:document.getElementById('sessionNotes').value,date:new Date().toLocaleDateString()});document.getElementById('sessionName').value='';document.getElementById('sessionDuration').value='';document.getElementById('sessionNotes').value='';save();alert('Session saved.')}
+function addRoutine(){openModal('New routine','Create a simple routine name.','<label>Routine name</label><input id="routineDraft" placeholder="e.g. Football skills practice">',[{label:'Cancel',kind:'secondary',run:closeModal},{label:'Save routine',kind:'action',run:()=>{const n=document.getElementById('routineDraft').value.trim();if(!n){toast('Add a name first.');return}data.routines=data.routines||[];data.routines.push(n);save();closeModal();toast('Routine saved.')}}])}
+function addMeal(){openModal('Add a meal','Record what you ate. No calorie counting — just a simple food journal.','<label>Meal or snack</label><input id="mealDraft" placeholder="e.g. Injera with shiro"><label>Meal type</label><select id="mealTypeDraft"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select>',[{label:'Cancel',kind:'secondary',run:closeModal},{label:'Save meal',kind:'action',run:()=>{const n=document.getElementById('mealDraft').value.trim();if(!n){toast('Write a meal first.');return}data.meals.unshift({name:n,type:document.getElementById('mealTypeDraft').value,date:new Date().toLocaleDateString()});save();closeModal();toast('Meal added to your journal.')}}])}
+function addWater(){data.water=(data.water||0)+1;save();toast('Water logged.')}
+function removeWater(){data.water=Math.max(0,(data.water||0)-1);save();toast('Water entry adjusted.')}
+function addHabit(){openModal('Add a habit','Choose a small, realistic daily intention.','<label>Habit name</label><input id="habitDraft" placeholder="e.g. Stretch gently after school">',[{label:'Cancel',kind:'secondary',run:closeModal},{label:'Add habit',kind:'action',run:()=>{const n=document.getElementById('habitDraft').value.trim();if(!n){toast('Add a habit name first.');return}data.habits.push({name:n,done:false});save();closeModal();toast('Habit added.')}}])}
+function toggleHabit(i){data.habits[i].done=!data.habits[i].done;save()}
+function addGoal(){let v=document.getElementById('goalInput').value.trim();if(v){data.goals.push({name:v,done:false});document.getElementById('goalInput').value='';save()}}
+function toggleGoal(i){data.goals[i].done=!data.goals[i].done;save()}
+function saveJournal(){data.journal=document.getElementById('journalText').value;save();document.getElementById('journalSaved').textContent='Reflection saved on this device.'}
+function saveProfile(){data.profile=document.getElementById('displayName').value;save();alert('Profile saved.')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='forma-backup.json';a.click();URL.revokeObjectURL(url)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data={...defaults,...JSON.parse(r.result)};save();alert('Backup imported.')}catch(err){alert('That backup file could not be read.')}};r.readAsText(f)}
+function clearData(){if(confirm('This permanently clears the data saved in this browser. Export a backup first if you want to keep it.')){localStorage.removeItem(KEY);data={...defaults};save()}}
+function render(){let done=data.habits.filter(h=>h.done).length,pct=data.habits.length?Math.round(done/data.habits.length*100):0;document.getElementById('ringpct').textContent=pct+'%';document.querySelector('.ring').style.background=`conic-gradient(var(--green) 0 ${pct}%,#303a33 ${pct}% 100%)`;document.getElementById('doneCount').textContent=done+'/'+data.habits.length;document.getElementById('workoutCount').textContent=data.sessions.length;document.getElementById('waterHome').textContent=data.water||0;document.getElementById('sessionsHome').textContent=data.sessions.length;document.getElementById('homeHabits').innerHTML=data.habits.map((h,i)=>`<div class="row listitem"><span>${esc(h.name)}</span><button class="secondary" onclick="toggleHabit(${i})">${h.done?'✓ Done':'Mark done'}</button></div>`).join('')||'<div class="empty">Add a habit in Goals.</div>';renderTraining();renderNutrition();renderGoals();renderAnalytics()}
+function renderTraining(){let r=data.routines||[];document.getElementById('routineList').innerHTML=r.length?r.map(x=>`<div class="listitem">✳ &nbsp;${esc(x)}</div>`).join(''):'<div class="empty">No routines yet. Create your first routine.</div>';document.getElementById('sessionList').innerHTML=data.sessions.length?data.sessions.map(s=>`<div class="listitem"><div class="row"><b>${esc(s.name)}</b><span class="pill">${esc(s.type)}</span></div><small class="sub">${esc(s.date)} · ${esc(s.duration||'—')} min</small>${s.notes?'<p class="sub">'+esc(s.notes)+'</p>':''}</div>`).join(''):'<div class="empty">No sessions logged yet.</div>'}
+function renderNutrition(){document.getElementById('waterCount').textContent=data.water||0;document.getElementById('mealCount').textContent=data.meals.length;document.getElementById('mealList').innerHTML=data.meals.length?data.meals.map((m,i)=>`<div class="meal"><div class="meal-icon">🍽</div><div style="flex:1"><b>${esc(m.name)}</b><small class="sub" style="display:block;margin-top:4px">${esc(m.type||'Meal')} · ${esc(m.date)}</small></div><button class="secondary" onclick="deleteMeal(${i})" aria-label="Delete meal">×</button></div>`).join(''):'<div class="empty">Your meal entries will appear here.</div>'}
+function deleteMeal(i){if(!confirm('Remove this meal entry?'))return;data.meals.splice(i,1);save();toast('Meal removed.')}
+function renderGoals(){document.getElementById('habitList').innerHTML=data.habits.map((h,i)=>`<div class="row listitem"><span>${esc(h.name)}</span><button class="secondary" onclick="toggleHabit(${i})">${h.done?'✓ Done':'Mark done'}</button></div>`).join('');document.getElementById('goalList').innerHTML=data.goals.length?data.goals.map((g,i)=>`<div class="row listitem"><span style="${g.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(g.name)}</span><button class="secondary" onclick="toggleGoal(${i})">${g.done?'Completed':'Complete'}</button></div>`).join(''):'<div class="empty">Your goals will appear here.</div>';document.getElementById('journalText').value=data.journal||'';document.getElementById('displayName').value=data.profile||''}
+function renderAnalytics(){document.getElementById('analyticsSessions').innerHTML=data.sessions.length?data.sessions.slice(0,5).map(s=>`<div class="listitem row"><span>${esc(s.name)}</span><span class="sub">${esc(s.date)}</span></div>`).join(''):'<div class="empty">Log a training session to see your activity here.</div>';const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=d.toLocaleDateString();days.push({label:d.toLocaleDateString(undefined,{weekday:'short'}).slice(0,1),count:data.sessions.filter(s=>s.date===key).length})}const max=Math.max(1,...days.map(x=>x.count));document.getElementById('weeklyChart').innerHTML=days.map(x=>`<div class="bar" title="${x.count} sessions" style="height:${Math.max(8,x.count/max*88)}%"><span>${x.label}</span></div>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function filterExercises(category,btn){document.querySelectorAll('#exerciseFilters .tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.exercise-card').forEach(card=>card.style.display=(category==='All'||card.dataset.category===category)?'block':'none')}
+function exerciseInfo(name,description){openModal(name,'Movement guide','<p class="sub" style="line-height:1.7">'+esc(description)+'</p><p class="sub">Move gently, use a comfortable range, and stop if anything hurts. Ask a coach or trusted adult if you are unsure about technique.</p>',[{label:'Close',kind:'action',run:closeModal}])}
+
+
+function openModal(title,eyebrow,body,actions){document.getElementById('modalTitle').textContent=title;document.getElementById('modalEyebrow').textContent=eyebrow||'FORMA';document.getElementById('modalBody').innerHTML=body;const a=document.getElementById('modalActions');a.innerHTML='';(actions||[]).forEach(x=>{const b=document.createElement('button');b.className=x.kind||'secondary';b.textContent=x.label;b.onclick=x.run;a.appendChild(b)});document.getElementById('modalBackdrop').classList.add('open');setTimeout(()=>{const f=document.querySelector('#modalBody input');if(f)f.focus()},80)}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open')}
+let toastTimer;function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
+function dismissInstall(){document.getElementById('installBanner').classList.remove('show');try{sessionStorage.setItem('formaInstallHint','1')}catch(e){}}
+function safeInit(){try{if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{})}}catch(e){}try{if(!sessionStorage.getItem('formaInstallHint')&&!window.navigator.standalone){document.getElementById('installBanner').classList.add('show')}}catch(e){}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)b.setAttribute('aria-pressed',b.classList.contains('active')?'true':'false')});
+window.addEventListener('online',()=>toast('You are back online.'));
+window.addEventListener('offline',()=>toast('Offline mode — your saved entries still work.'));
+
+const now=new Date();document.getElementById('today').textContent=now.toLocaleDateString(undefined,{month:'short',day:'numeric'});document.getElementById('longdate').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});render();safeInit();
+</script>
+</body></html>
